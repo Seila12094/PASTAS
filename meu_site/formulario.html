@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário de Cadastro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .links a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .links a:hover {
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="formCadastro">
+    <h2>Formulário de Cadastro</h2>
+
+    <input type="text" name="nome" placeholder="Nome" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="celular" placeholder="Celular">
+    <textarea name="mensagem" placeholder="Mensagem"></textarea>
+
+    <button type="submit">Enviar</button>
+
+    <div class="links">
+      <a href="listar.php">Ver Lista de Cadastros</a>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById("formCadastro").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData(e.target);
+
+      try {
+        const response = await fetch("salvar.php", {
+          method: "POST",
+          body: formData
+        });
+
+        if (response.ok) {
+          // ✅ Redireciona direto para a lista (sem alert)
+          window.location.href = "listar.php";
+        } else {
+          alert("❌ Ocorreu um erro ao salvar. Tente novamente.");
+        }
+      } catch (error) {
+        alert("⚠️ Erro de conexão com o servidor.");
+      }
+    });
+  </script>
+
+</body>
+</html>
